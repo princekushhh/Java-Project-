@@ -195,7 +195,7 @@ System Settings: Configure runtime platform flags (registration_enabled, challen
 
   
 🏗️ Project Directory Structure
-
+```
 java project/
 ├── README.md                                          # Project documentation
 ├── mvnw                                               # Maven wrapper script
@@ -266,7 +266,7 @@ java project/
             └── admin/                                 # AdminDashboard, Users, Content, Challenges, Statistics, Settings, Activity
 
   
-
+```
   
 🛠️ Prerequisites & Tech Stack
 
