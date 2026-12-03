@@ -15,25 +15,6 @@ The application is architected around clean Layered MVC Architecture, Object-Ori
 
   
 FitPulse supports a full 2-role authorization model enforced via Spring Security (WebSecurityConfig) and JWT claims:
-
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   
 Role	Responsibilities & Capabilities
 Administrator (ROLE_ADMIN)	Manages platform users (create, update, toggle status, role assignment), reviews the Content Approval Queue (approving or rejecting community fitness articles), creates and manages fitness challenges, monitors platform-wide statistics, audits ActivityLog records, and updates SystemSetting parameters.
@@ -43,57 +24,11 @@ Member / User (ROLE_USER)	Logs daily workouts with type, duration, intensity, an
 
   
 <h2>📊 Architecture & Engineering Matrix</h2>
+ 
 
-  
+  ```
 This matrix maps key software engineering concepts directly to their implementation in the codebase:
 
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
 Engineering Pillar	Implementation Details	Key Classes & Interfaces
 Interfaces & Generic Abstraction	Generic repository contracts and Spring Security/Boot lifecycle interfaces	Spring Data JpaRepository<T, Long> implemented across UserRepository, WorkoutRepository, FitnessGoalRepository, FitnessChallengeRepository, ChallengeParticipantRepository, FitnessContentRepository, FitnessRecommendationRepository, NotificationRepository, ActivityLogRepository, RoleRepository, SystemSettingRepository
 UserDetails (CustomUserDetails), UserDetailsService (CustomUserDetailsService), CommandLineRunner (DataInitializer)
@@ -113,43 +48,28 @@ BCryptPasswordEncoder & @PreAuthorize("hasAuthority('ROLE_ADMIN')")
 Layered MVC & ORM Persistence	Clean separation between REST controllers, transactional services, JPA repositories, and entities	controller.* → service.* (@Transactional) → repository.* → entity.*
 Hibernate JPA parameterized queries (zero SQL injection risk)
 Automated Unit Testing	Service-layer unit tests with mocked repositories and security dependencies	JUnit 5 + Mockito tests: AuthServiceTest, WorkoutServiceTest, GoalServiceTest, ChallengeServiceTest, UserServiceTest
-
-  
-
-  
+  ```
+ 
 <h2>🌟 Application Features</h2>
-
-  
+ 
+  ```    
 Modern Web UI (React + Vite + Tailwind CSS)
-
   
 
-  
 Responsive SPA powered by React 18, React Router DOM v6, and Tailwind CSS.
-
-  
+ 
 Interactive data visualizations built with Recharts (ActivityBarChart, CalorieAreaChart, CategoryPieChart).
 
-  
 Centralized Axios client (axiosInstance.js) with automatic JWT attachment and Vite /api dev proxy (vite.config.js).
-
-  
+ 
 Dedicated UserLayout and AdminLayout with route guards (ProtectedRoute), toast notifications (ToastContext), and reusable UI primitives (Modal, ConfirmModal, ProgressBar, LoadingSpinner, EmptyState).
 
-  
-
-  
 Member Dashboard (/user/*)
 
-  
-
-  
 Overview Dashboard: Quick snapshot of recent workouts, active goals, calorie metrics, and challenge participation.
-
-  
+ 
 Workout Logger: Create, view, filter, and manage workouts across types (RUNNING, STRENGTH_TRAINING, HIIT, CYCLING, YOGA, CARDIO, WALKING, SWIMMING, etc.) and intensities (LOW, MEDIUM, HIGH).
 
-  
 Progress & Analytics: Visual charts tracking workout activity, calorie trends, and category breakdowns.
 
   
@@ -163,15 +83,9 @@ Smart Recommendations: Rule-based personalized workout, nutrition, and recovery 
 
   
 Notifications & Profile: Mark alerts as read and update personal fitness metrics (age, gender, height, weight, fitness level, goals) or change password.
-
-  
-
   
 Administrator Dashboard (/admin/*)
 
-  
-
-  
 Platform Statistics: Real-time counts for total/active users, workouts, workouts this week, challenges, participants, pending content, and 30-day growth.
 
   
@@ -188,8 +102,7 @@ Activity Audit Logs: Paginated, searchable audit trail (ActivityLog) tracking re
 
   
 System Settings: Configure runtime platform flags (registration_enabled, challenge_participation_enabled, default_workout_duration, content_approval_required, maintenance_mode, etc.).
-
-  
+  ```
 
   ```
 
@@ -315,43 +228,9 @@ export JWT_SECRET="YourCustom256BitSecretKeyHere"
   
 Default Seed Credentials:
 
-
+ 
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  ```  
 Role	Name	Email	Password
 Admin (ROLE_ADMIN)	System Administrator	admin@fitness.com	admin123
 User (ROLE_USER)	Alex Johnson	user1@fitness.com	password123
@@ -393,74 +272,14 @@ npm run dev
 
   
 The Vite development server starts on http://localhost:3000 and automatically proxies all /api/* requests to http://localhost:8080.
-
+  ```
 
   
 
   
 <h2>🔌 Core REST API Overview</h2>
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+ 
   ```
-  
 Endpoint Prefix	Access Level	Purpose
 /api/auth/**	Public / Authenticated (/me)	Registration, JWT login, password reset, current user profile
 /api/workouts/**	Authenticated (ROLE_USER / ROLE_ADMIN)	Workout CRUD, filtering, and calorie/duration tracking
@@ -472,4 +291,4 @@ Endpoint Prefix	Access Level	Purpose
 /api/notifications/**	Authenticated	User notifications and read status updates
 /api/users/**	Authenticated / Admin	Profile updates, password changes, admin user management
 /api/admin/**	Admin only (ROLE_ADMIN)	Platform statistics, paginated activity logs, system settings
-```
+  ```
