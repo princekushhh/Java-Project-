@@ -1,4 +1,4 @@
-FitPulse - Online Fitness Tracking Application (Spring Boot & React)
+#FitPulse - Online Fitness Tracking Application (Spring Boot & React)
 
   
 FitPulse is a full-stack, SaaS-style online fitness tracking web application built using Java 17, Spring Boot 3.3.4, Spring Security (JWT), Spring Data JPA, H2 Database, and a modern React 18 + Vite + Tailwind CSS frontend.
@@ -11,7 +11,7 @@ The application is architected around clean Layered MVC Architecture, Object-Ori
   
 
   
-👥 Two-Role Platform Architecture
+##👥 Two-Role Platform Architecture
 
   
 FitPulse supports a full 2-role authorization model enforced via Spring Security (WebSecurityConfig) and JWT claims:
@@ -42,7 +42,7 @@ Member / User (ROLE_USER)	Logs daily workouts with type, duration, intensity, an
   
 
   
-📊 Architecture & Engineering Matrix
+##📊 Architecture & Engineering Matrix
 
   
 This matrix maps key software engineering concepts directly to their implementation in the codebase:
@@ -117,7 +117,7 @@ Automated Unit Testing	Service-layer unit tests with mocked repositories and sec
   
 
   
-🌟 Application Features
+##🌟 Application Features
 
   
 Modern Web UI (React + Vite + Tailwind CSS)
@@ -194,7 +194,7 @@ System Settings: Configure runtime platform flags (registration_enabled, challen
   
 
   
-🏗️ Project Directory Structure
+##🏗️ Project Directory Structure
 ```
 java project/
 ├── README.md                                          # Project documentation
@@ -268,7 +268,7 @@ java project/
   
 ```
   
-🛠️ Prerequisites & Tech Stack
+##🛠️ Prerequisites & Tech Stack
 
   
 
@@ -295,7 +295,7 @@ Frontend Stack: Node.js 18+, React 18.3.1, Vite 5.4.8, Tailwind CSS 3.4.13, Rech
   
 
   
-🚀 Setup & Execution Guide
+##🚀 Setup & Execution Guide
 
   
 Step 1: Configuration & Seed Data
@@ -399,7 +399,7 @@ The Vite development server starts on http://localhost:3000 and automatically pr
   
 
   
-🔌 Core REST API Overview
+##🔌 Core REST API Overview
 
   
   
