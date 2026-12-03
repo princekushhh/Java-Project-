@@ -352,13 +352,13 @@ Default Seed Credentials:
   
   
   
-  
+  ```
 Role	Name	Email	Password
 Admin (ROLE_ADMIN)	System Administrator	admin@fitness.com	admin123
 User (ROLE_USER)	Alex Johnson	user1@fitness.com	password123
 User (ROLE_USER)	Sarah Williams	user2@fitness.com	password123
 User (ROLE_USER)	Michael Chen	user3@fitness.com	password123
-
+```
   
 
   
@@ -460,7 +460,7 @@ The Vite development server starts on http://localhost:3000 and automatically pr
   
   
   
-  
+  ```
   
 Endpoint Prefix	Access Level	Purpose
 /api/auth/**	Public / Authenticated (/me)	Registration, JWT login, password reset, current user profile
@@ -473,3 +473,4 @@ Endpoint Prefix	Access Level	Purpose
 /api/notifications/**	Authenticated	User notifications and read status updates
 /api/users/**	Authenticated / Admin	Profile updates, password changes, admin user management
 /api/admin/**	Admin only (ROLE_ADMIN)	Platform statistics, paginated activity logs, system settings
+```
