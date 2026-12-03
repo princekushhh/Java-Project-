@@ -1,4 +1,4 @@
-#FitPulse - Online Fitness Tracking Application (Spring Boot & React)
+<h1>FitPulse - Online Fitness Tracking Application (Spring Boot & React)</h1>h1>
 
   
 FitPulse is a full-stack, SaaS-style online fitness tracking web application built using Java 17, Spring Boot 3.3.4, Spring Security (JWT), Spring Data JPA, H2 Database, and a modern React 18 + Vite + Tailwind CSS frontend.
@@ -11,7 +11,7 @@ The application is architected around clean Layered MVC Architecture, Object-Ori
   
 
   
-##👥 Two-Role Platform Architecture
+<h2>👥 Two-Role Platform Architecture</h2>
 
   
 FitPulse supports a full 2-role authorization model enforced via Spring Security (WebSecurityConfig) and JWT claims:
@@ -42,7 +42,7 @@ Member / User (ROLE_USER)	Logs daily workouts with type, duration, intensity, an
   
 
   
-##📊 Architecture & Engineering Matrix
+<h2>📊 Architecture & Engineering Matrix</h2>
 
   
 This matrix maps key software engineering concepts directly to their implementation in the codebase:
@@ -117,7 +117,7 @@ Automated Unit Testing	Service-layer unit tests with mocked repositories and sec
   
 
   
-##🌟 Application Features
+<h2>🌟 Application Features</h2>
 
   
 Modern Web UI (React + Vite + Tailwind CSS)
@@ -191,11 +191,11 @@ System Settings: Configure runtime platform flags (registration_enabled, challen
 
   
 
-  
+  ```
 
   
-##🏗️ Project Directory Structure
-```
+<h2>🏗️ Project Directory Structure</h2>
+
 java project/
 ├── README.md                                          # Project documentation
 ├── mvnw                                               # Maven wrapper script
@@ -266,7 +266,7 @@ java project/
             └── admin/                                 # AdminDashboard, Users, Content, Challenges, Statistics, Settings, Activity
 
   
-```
+
   
 ##🛠️ Prerequisites & Tech Stack
 
@@ -292,11 +292,10 @@ Frontend Stack: Node.js 18+, React 18.3.1, Vite 5.4.8, Tailwind CSS 3.4.13, Rech
 
   
 
+ ```
   
-
-  
-##🚀 Setup & Execution Guide
-
+<h2>🚀 Setup & Execution Guide</h2>
+```
   
 Step 1: Configuration & Seed Data
 
@@ -352,7 +351,7 @@ Default Seed Credentials:
   
   
   
-  ```
+  
 Role	Name	Email	Password
 Admin (ROLE_ADMIN)	System Administrator	admin@fitness.com	admin123
 User (ROLE_USER)	Alex Johnson	user1@fitness.com	password123
@@ -399,7 +398,7 @@ The Vite development server starts on http://localhost:3000 and automatically pr
   
 
   
-##🔌 Core REST API Overview
+<h2>🔌 Core REST API Overview</h2>
 
   
   
